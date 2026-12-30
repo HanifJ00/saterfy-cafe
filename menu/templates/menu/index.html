@@ -1,0 +1,104 @@
+{% load static %}
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saterfy Cafe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-amber-50 text-stone-800">
+
+  <!-- Navbar: menempel di atas halaman -->
+  <nav class="fixed top-0 inset-x-0 z-50 bg-stone-900/90 backdrop-blur text-amber-50">
+    <div class="max-w-5xl mx-auto flex items-center justify-between px-6 py-4">
+      <a href="{% url 'index' %}" class="text-xl font-bold">Saterfy Cafe</a>
+      <div class="flex gap-6 text-sm font-medium">
+        <a href="#menu" class="hover:text-amber-400">Menu</a>
+        <a href="{% url 'keranjang' %}" class="hover:text-amber-400">Keranjang</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner: empat slide yang ganti sendiri -->
+  <header class="relative h-[80vh] overflow-hidden">
+
+    <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-100">
+      <img src="{% static 'menu/hero.jpg' %}" alt="Suasana Saterfy Cafe" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+      <div class="absolute bottom-24 left-6 md:left-16 max-w-xl text-amber-50">
+        <h1 class="text-4xl md:text-6xl font-bold">Kopi hangat, suasana nyaman.</h1>
+        <p class="mt-3 text-lg">Tempat santai untuk menikmati kopi favoritmu.</p>
+      </div>
+    </div>
+
+    <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0 pointer-events-none">
+      <img src="{% static 'menu/hero2.jpeg' %}" alt="Bar kopi Saterfy Cafe" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+      <div class="absolute bottom-24 left-6 md:left-16 max-w-xl text-amber-50">
+        <h1 class="text-4xl md:text-6xl font-bold">Diracik dengan sepenuh hati.</h1>
+        <p class="mt-3 text-lg">Biji kopi pilihan, gula aren, dan karamel.</p>
+      </div>
+    </div>
+
+    <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0 pointer-events-none">
+      <img src="{% static 'menu/hero3.jpeg' %}" alt="Minuman Saterfy Cafe" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+      <div class="absolute bottom-24 left-6 md:left-16 max-w-xl text-amber-50">
+        <h1 class="text-4xl md:text-6xl font-bold">Dingin, segar, dan manis.</h1>
+        <p class="mt-3 text-lg">Coba kopi susu gula aren andalan kami.</p>
+      </div>
+    </div>
+
+    <div class="slide absolute inset-0 transition-opacity duration-1000 opacity-0 pointer-events-none">
+      <img src="{% static 'menu/hero4.jpeg' %}" alt="Ruang santai Saterfy Cafe" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+      <div class="absolute bottom-24 left-6 md:left-16 max-w-xl text-amber-50">
+        <h1 class="text-4xl md:text-6xl font-bold">Tempat untuk berhenti sejenak.</h1>
+        <p class="mt-3 text-lg">Ngobrol, bekerja, atau sekadar istirahat.</p>
+      </div>
+    </div>
+
+    <!-- Titik penanda slide, diisi oleh slider.js -->
+    <div id="dots" class="absolute bottom-8 left-6 md:left-16 flex gap-2"></div>
+  </header>
+
+  <!-- Tentang kafe -->
+  <section class="max-w-3xl mx-auto px-6 py-16 text-center">
+    <h2 class="text-3xl font-bold">Tentang Kami</h2>
+    <p class="mt-4 text-lg leading-relaxed">Saterfy Cafe adalah tempat santai untuk menikmati kopi dan minuman favorit. Kami meracik setiap gelas dengan bahan pilihan, di ruangan yang hangat untuk ngobrol, bekerja, atau sekadar istirahat.</p>
+  </section>
+
+  <!-- Daftar menu dari database -->
+  <section id="menu" class="max-w-5xl mx-auto px-6 pb-6 scroll-mt-20">
+    <h2 class="text-3xl font-bold text-center mb-8">Menu Kami</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      {% for item in daftar_menu %}
+        <div class="bg-white rounded-2xl shadow p-6">
+          {% if item.gambar %}
+            <img src="{{ item.gambar.url }}" alt="{{ item.nama }}" class="w-full h-48 object-cover rounded-xl mb-4">
+          {% endif %}
+          <h3 class="text-xl font-semibold">{{ item.nama }}</h3>
+          <p class="mt-2 text-amber-700">Rp {{ item.harga|intcomma }}</p>
+          <form method="post" action="{% url 'tambah' item.id %}">
+            {% csrf_token %}
+            <button class="mt-4 w-full bg-stone-900 text-amber-50 py-2 rounded-full">+ Tambah ke Keranjang</button>
+          </form>
+        </div>
+      {% empty %}
+        <p>Belum ada menu.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-400 text-center text-sm py-8 mt-12">
+    © 2026 Saterfy Cafe. Seluruh hak cipta dilindungi.
+  </footer>
+
+  <!-- JavaScript slider, dipisah ke file sendiri -->
+  <script src="{% static 'menu/slider.js' %}"></script>
+
+</body>
+</html>

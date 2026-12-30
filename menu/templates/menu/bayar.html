@@ -1,0 +1,22 @@
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pembayaran - Saterfy Cafe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-amber-50 text-stone-800">
+  <main class="max-w-md mx-auto p-6 text-center">
+    <h1 class="text-3xl font-bold mb-4">Pembayaran</h1>
+    <p>Pesanan atas nama {{ pesanan.nama }}, meja {{ pesanan.meja }}</p>
+    <p class="text-2xl font-semibold mt-4">Rp {{ pesanan.total|intcomma }}</p>
+    <p class="mt-2 text-sm text-stone-500">Ini pembayaran simulasi, tidak ada uang asli.</p>
+    <form method="post" class="mt-6">
+      {% csrf_token %}
+      <button class="w-full bg-amber-600 text-white py-3 rounded-full">Bayar</button>
+    </form>
+  </main>
+</body>
+</html>

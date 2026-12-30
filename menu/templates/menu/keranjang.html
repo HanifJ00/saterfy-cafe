@@ -1,0 +1,52 @@
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keranjang - Saterfy Cafe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-amber-50 text-stone-800">
+  <main class="max-w-xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6">Keranjang</h1>
+
+    {% for baris in daftar %}
+      <div class="bg-white rounded-xl p-4 mb-3">
+        <div class="flex justify-between">
+          <span>{{ baris.item.nama }}</span>
+          <span>Rp {{ baris.subtotal|intcomma }}</span>
+        </div>
+        <div class="flex items-center gap-3 mt-3">
+          <form method="post" action="{% url 'kurangi' baris.item.id %}">
+            {% csrf_token %}
+            <button class="w-8 h-8 rounded-full bg-stone-200">-</button>
+          </form>
+          <span>{{ baris.jumlah }}</span>
+          <form method="post" action="{% url 'tambah' baris.item.id %}">
+            {% csrf_token %}
+            <button class="w-8 h-8 rounded-full bg-stone-200">+</button>
+          </form>
+          <form method="post" action="{% url 'hapus' baris.item.id %}" class="ml-auto">
+            {% csrf_token %}
+            <button class="text-red-600">Hapus</button>
+          </form>
+        </div>
+      </div>
+    {% empty %}
+      <p>Keranjang masih kosong.</p>
+    {% endfor %}
+
+    <p class="text-xl font-semibold mt-4">Total: Rp {{ total|intcomma }}</p>
+    {% if daftar %}
+<form method="post" action="{% url 'pesan' %}" class="mt-6 space-y-3">
+  {% csrf_token %}
+  <input name="nama" placeholder="Nama Anda" required class="w-full p-3 rounded-xl border">
+  <input name="meja" type="number" min="1" placeholder="Nomor meja" required class="w-full p-3 rounded-xl border">
+  <button class="w-full bg-amber-600 text-white py-3 rounded-full">Pesan Sekarang</button>
+</form>
+{% endif %}
+    <a href="{% url 'index' %}" class="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-full border-2 border-stone-900 text-stone-900 font-semibold hover:bg-stone-900 hover:text-amber-50 transition">← Kembali ke Menu</a>
+  </main>
+</body>
+</html>
